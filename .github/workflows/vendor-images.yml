@@ -1,0 +1,39 @@
+name: Vendor optimized images
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/optimize-images.py
+      - .github/workflows/vendor-images.yml
+      - data/questions.json
+permissions:
+  contents: write
+concurrency:
+  group: vendor-images
+  cancel-in-progress: true
+jobs:
+  vendor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Pillow
+        run: pip install --quiet pillow
+      - name: Optimize and vendor sign images
+        run: python scripts/optimize-images.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images data/images.json
+          if git diff --cached --quiet; then
+            echo "No image changes"
+          else
+            git commit -m "Add optimized question images (WebP + JPEG, max 600px)"
+            git push
+          fi
