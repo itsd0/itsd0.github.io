@@ -8,13 +8,21 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="description" content="ထိုင်းယာဉ်မောင်းလိုင်စင် ရေးဖြေစာမေးပွဲ လေ့ကျင့်ရန် — ၃၂၇ မေးခွန်း၊ မြန်မာဘာသာ">
   <title>ထိုင်းယာဉ်မောင်း လေ့ကျင့်ခန်း</title>
+  <script>
+    try {
+      var s = JSON.parse(localStorage.getItem("edriver.settings") || "{}");
+      if (s.theme === "dark") {
+        document.documentElement.dataset.theme = "dark";
+        document.querySelector('meta[name="theme-color"]').content = "#0f1612";
+      }
+    } catch (e) {}
+  </script>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;700&family=Noto+Sans+Thai:wght@400;700&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="preload" href="fonts/NotoSansMyanmar-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>

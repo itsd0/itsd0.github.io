@@ -1,9 +1,4 @@
-@font-face { font-family: "Noto Sans"; src: url("../fonts/NotoSans-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Noto Sans"; src: url("../fonts/NotoSans-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Noto Sans Thai"; src: url("../fonts/NotoSansThai-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; unicode-range: U+0E00-0E7F; }
-@font-face { font-family: "Noto Sans Thai"; src: url("../fonts/NotoSansThai-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; unicode-range: U+0E00-0E7F; }
-@font-face { font-family: "Noto Sans Myanmar"; src: url("../fonts/NotoSansMyanmar-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; unicode-range: U+1000-109F, U+AA60-AA7F, U+A9E0-A9FF; }
-@font-face { font-family: "Noto Sans Myanmar"; src: url("../fonts/NotoSansMyanmar-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; unicode-range: U+1000-109F, U+AA60-AA7F, U+A9E0-A9FF; }
+/* Fonts: Google Fonts (Noto Sans Myanmar / Thai / Noto Sans), display=swap in the stylesheet link. */
 
 :root {
   --green: #1b6b38;
@@ -46,12 +41,16 @@
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+button, .chip, .choice, .icon-btn, .nav-btn, .topic-card, .hist-card, .nav-cell, .btn {
+  touch-action: manipulation;
+}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
 html { height: 100%; scroll-padding-top: calc(120px + env(safe-area-inset-top, 0px)); scroll-padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
 .expl, .choices { scroll-margin-bottom: calc(88px + var(--safe-b)); }
 body {
   min-height: 100%;
-  min-height: 100dvh;
+  min-height: 100svh;
   font-family: "Noto Sans Myanmar", "Noto Sans Thai", "Noto Sans", sans-serif;
   font-size: 16px;
   line-height: 1.7;
@@ -61,6 +60,7 @@ body {
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; border: 0; background: none; }
 img { max-width: 100%; height: auto; display: block; }
+picture { display: contents; }
 .th { font-family: "Noto Sans Thai", "Noto Sans", sans-serif; line-height: 1.65; }
 .my { font-family: "Noto Sans Myanmar", "Noto Sans", sans-serif; line-height: 1.85; }
 .muted { color: var(--muted); }
@@ -69,10 +69,10 @@ img { max-width: 100%; height: auto; display: block; }
   overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
 }
 
-#app { min-height: 100dvh; }
+#app { min-height: 100svh; }
 
 .page {
-  min-height: 100dvh;
+  min-height: 100svh;
   padding: calc(12px + var(--safe-t)) calc(16px + var(--safe-r)) calc(24px + var(--safe-b)) calc(16px + var(--safe-l));
 }
 .page-home { max-width: 880px; margin: 0 auto; }
@@ -182,14 +182,14 @@ img { max-width: 100%; height: auto; display: block; }
 
 .quiz {
   display: flex; flex-direction: column;
-  min-height: 100dvh;
-  padding-top: var(--safe-t);
+  min-height: 100svh;
+  padding-top: 0;
 }
 .quiz-head {
   position: sticky; top: 0; z-index: 20;
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(12px);
-  padding: 8px calc(16px + var(--safe-r)) 8px calc(16px + var(--safe-l));
+  padding: calc(8px + var(--safe-t)) calc(16px + var(--safe-r)) 8px calc(16px + var(--safe-l));
   border-bottom: 1px solid var(--line);
 }
 .quiz-head-row { display: flex; align-items: center; gap: 8px; }
@@ -220,10 +220,35 @@ img { max-width: 100%; height: auto; display: block; }
 .q-text .my { font-size: 18px; font-weight: 700; line-height: 1.7; margin: 0 0 4px; }
 .q-text .th { font-size: 15px; color: var(--muted); margin: 0; }
 .q-pic {
+  --pic-ar: 1;
+  width: min(100%, calc(var(--pic-ar) * 240px));
+  max-width: 100%;
+  aspect-ratio: var(--pic-ar);
+  max-height: 240px;
   background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-  padding: 12px; margin: 0 0 14px; display: grid; place-items: center;
+  padding: 8px; margin: 0 auto 14px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  contain: layout style;
 }
-.q-pic img { max-height: 220px; width: auto; object-fit: contain; margin: 0 auto; }
+.q-pic img {
+  width: 100%; height: 100%; max-width: 100%; max-height: 100%;
+  object-fit: contain; margin: 0;
+}
+#quiz-swipe { touch-action: pan-y; }
+.opt-pic-wrap {
+  --pic-ar: 1;
+  width: min(100%, calc(var(--pic-ar) * 88px));
+  aspect-ratio: var(--pic-ar);
+  max-height: 88px;
+  margin-top: 6px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  contain: layout style;
+}
+.opt-pic-wrap img {
+  width: 100%; height: 100%; max-height: 100%; object-fit: contain;
+}
 
 .choices { display: flex; flex-direction: column; gap: 8px; }
 .choice {
@@ -328,7 +353,10 @@ body.locked { overflow: hidden; }
 @media (min-width: 720px) {
   .topic-grid { grid-template-columns: 1fr 1fr; }
   .page-home, .quiz-body, .quiz-foot { max-width: 920px; margin-left: auto; margin-right: auto; }
-  .q-pic img { max-height: 260px; }
+  .q-pic {
+    width: min(100%, calc(var(--pic-ar) * 280px));
+    max-height: 280px;
+  }
 }
 @media (min-width: 1100px) {
   .quiz-desktop {
@@ -336,7 +364,7 @@ body.locked { overflow: hidden; }
     grid-template-columns: 280px 1fr;
     grid-template-rows: auto 1fr auto;
     grid-template-areas: "side head" "side body" "side foot";
-    max-width: 1120px; margin: 0 auto; min-height: 100dvh;
+    max-width: 1120px; margin: 0 auto; min-height: 100svh;
   }
   .quiz-desktop .quiz-head { grid-area: head; }
   .quiz-desktop .quiz-body { grid-area: body; max-width: none; }
@@ -346,7 +374,7 @@ body.locked { overflow: hidden; }
     grid-area: side;
     border-right: 1px solid var(--line);
     padding: calc(16px + var(--safe-t)) 16px 16px;
-    position: sticky; top: 0; align-self: start; height: 100dvh; overflow: auto;
+    position: sticky; top: 0; align-self: start; height: 100svh; overflow: auto;
     background: var(--bg);
   }
   .side-nav h3 { margin: 0 0 12px; font-size: 14px; }
